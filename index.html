@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>You, Through My Eyes</title>
+  <meta name="description" content="A little something, just for Jao 🩵">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FFF9F2">
+
+  <!-- Open Graph / Neutral Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="You, Through My Eyes">
+  <meta property="og:description" content="A little something, just for you.">
+  <meta property="og:image" content="assets/og-preview.svg">
+
+  <!-- Custom Sky-Blue Heart Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Fonts: Playfair Display, DM Sans, Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-cover-mode">
+  <!-- Ambient Floating Petals & Hearts Layer -->
+  <div class="ambient-layer" aria-hidden="true" id="ambientLayer"></div>
+  <div class="sparkle-layer" aria-hidden="true" id="sparkleLayer"></div>
+
+  <!-- Main Mobile-First Storybook Shell -->
+  <div class="app-shell" id="appShell">
+    <!-- Top Bar (Hidden on Screen 01 until letter is opened) -->
+    <header class="top-bar" id="topBar">
+      <button type="button" class="chapter-menu-btn" id="chapterMenuBtn" aria-expanded="false" aria-controls="chapterDrawer" aria-label="Open chapter menu">
+        <span class="menu-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="chapter-indicator" id="topChapterLabel">Cover</span>
+      </button>
+
+      <div class="top-actions">
+        <button type="button" class="music-btn" id="musicBtn" hidden aria-pressed="false" aria-label="Toggle background music">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+          <span>Music</span>
+        </button>
+        <div class="page-counter" id="pageCounter" aria-live="polite">1 / 9</div>
+      </div>
+    </header>
+
+    <!-- Chapter Navigation Drawer -->
+    <nav class="chapter-drawer" id="chapterDrawer" aria-label="Chapter Navigation" hidden>
+      <div class="chapter-drawer-inner">
+        <div class="drawer-header">
+          <span class="drawer-title">Storybook Chapters</span>
+          <button type="button" class="drawer-close" id="drawerClose" aria-label="Close chapter menu">&times;</button>
+        </div>
+        <ol class="chapter-list" id="chapterList">
+          <li><button type="button" class="chapter-link is-active" data-goto="0"><span class="ch-num">00</span><span class="ch-name">The Opening</span></button></li>
+          <li><button type="button" class="chapter-link" data-goto="1"><span class="ch-num">01</span><span class="ch-name">The Beginning</span></button></li>
+          <li><button type="button" class="chapter-link" data-goto="2"><span class="ch-num">02</span><span class="ch-name">My First Impression</span></button></li>
+          <li><button type="button" class="chapter-link" data-goto="3"><span class="ch-num">03</span><span class="ch-name">Little Things I Notice</span></button></li>
+          <li><button type="button" class="chapter-link" data-goto="4"><span class="ch-num">04</span><span class="ch-name">What I Like About You</span></button></li>
+          <li><button type="button" class="chapter-link" data-goto="5"><span class="ch-num">05</span><span class="ch-name" id="drawerCh5Title">These 20 Days</span></button></li>
+          <li><button type="button" class="chapter-link" data-goto="6"><span class="ch-num">06</span><span class="ch-name">Things I Never Told You</span></button></li>
+          <li><button type="button" class="chapter-link" data-goto="7"><span class="ch-num">07</span><span class="ch-name">Getting to Know You</span></button></li>
+          <li><button type="button" class="chapter-link" data-goto="8"><span class="ch-num">08</span><span class="ch-name">The Final Page</span></button></li>
+        </ol>
+      </div>
+    </nav>
+
+    <!-- Screens Viewport -->
+    <main class="screens-viewport" id="screensViewport">
+      <!-- =========================================================
+           SCREEN 01 — THE CINEMATIC OPENING
+           ========================================================= -->
+      <section class="screen screen-opening is-active" data-screen="0" aria-label="The Opening">
+        <div class="screen-scroll opening-scroll">
+          <!-- Illustrated Sky Hero (in normal flow so it never overlaps text on any screen height) -->
+          <div class="opening-hero" aria-hidden="true">
+            <svg class="opening-sky-svg" viewBox="0 0 390 220" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="openSkyGrad" x1="0" y1="0" x2="0.4" y2="1">
+                  <stop offset="0%" stop-color="#DDF3FF"/>
+                  <stop offset="65%" stop-color="#FCE4EC"/>
+                  <stop offset="100%" stop-color="#FFF9F2" stop-opacity="0"/>
+                </linearGradient>
+                <radialGradient id="sunOrb" cx="0.78" cy="0.28" r="0.38">
+                  <stop offset="0%" stop-color="#FFF9F2" stop-opacity="0.95"/>
+                  <stop offset="50%" stop-color="#FFD6C9" stop-opacity="0.55"/>
+                  <stop offset="100%" stop-color="#FFD6C9" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="390" height="220" fill="url(#openSkyGrad)"/>
+              <rect width="390" height="220" fill="url(#sunOrb)"/>
+
+              <!-- Soft Moving Clouds -->
+              <g class="cloud-drift-slow" opacity="0.85">
+                <path d="M22 64 Q38 46 62 54 Q80 38 106 52 Q126 50 132 66 Q132 76 116 76 L32 76 Q14 76 22 64 Z" fill="#FFF9F2"/>
+                <path d="M220 42 Q236 28 256 35 Q276 22 296 36 Q316 36 320 50 Q318 58 304 58 L228 58 Q214 58 220 42 Z" fill="#FFF9F2"/>
+              </g>
+              <g class="cloud-drift-reverse" opacity="0.65">
+                <path d="M114 114 Q128 102 148 108 Q162 96 182 108 Q198 110 200 122 L118 122 Z" fill="#FFF9F2"/>
+              </g>
+
+              <!-- Soft Distant Hills -->
+              <path d="M0 176 Q110 148 210 172 Q310 192 390 158 L390 220 L0 220 Z" fill="#FFE8EE" opacity="0.6"/>
+              <path d="M0 194 Q140 176 270 198 Q340 206 390 188 L390 220 L0 220 Z" fill="#FFF9F2" opacity="0.85"/>
+
+              <!-- Floating Flower Petals -->
+              <g class="petal-float p1"><ellipse cx="64" cy="108" rx="6" ry="3.2" transform="rotate(-24 64 108)" fill="#F8BBD0" opacity="0.85"/></g>
+              <g class="petal-float p2"><ellipse cx="228" cy="84" rx="5.5" ry="3" transform="rotate(32 228 84)" fill="#FFD6C9" opacity="0.9"/></g>
+              <g class="petal-float p3"><ellipse cx="164" cy="68" rx="5" ry="2.8" transform="rotate(15 164 68)" fill="#87CEEB" opacity="0.7"/></g>
+            </svg>
+            <img src="assets/illustrations/chibi-boy-letter.jpg" alt="Cute chibi boy holding a letter" class="opening-chibi-img anim-breathe">
+          </div>
+
+          <div class="opening-foreground">
+            <!-- Intro Step 2 & 3: Floating Sky-Blue Heart + Recipient Name -->
+            <div class="intro-step intro-step-1">
+              <div class="for-jao-badge">
+                <span>For Jao</span>
+                <span class="sky-heart sky-heart-float" role="img" aria-label="sky blue heart">
+                  <svg viewBox="0 0 24 24" width="17" height="17"><path fill="#87CEEB" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- Intro Step 4: Main Title + Handwritten Underline -->
+            <div class="intro-step intro-step-2">
+              <h1 class="opening-title">You, Through My Eyes</h1>
+              <svg class="handwritten-underline" viewBox="0 0 260 18" fill="none" aria-hidden="true">
+                <path class="underline-path" d="M8 12C68 5 154 3 252 11" stroke="#84243D" stroke-width="2.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <!-- Intro Step 5: Opening Message (Integrated paper band, not a generic card) -->
+            <div class="intro-step intro-step-3 opening-prose">
+              <p>You asked me what I think about you.</p>
+              <p>I could have written a paragraph, but I thought you deserved something a little more special.</p>
+              <p class="opening-accent-line">So, here's you, through my eyes.</p>
+            </div>
+
+            <!-- Intro Step 6 & 7: Decorated Envelope + Open My Letter CTA -->
+            <div class="intro-step intro-step-4 envelope-stage">
+              <button type="button" class="envelope-btn" id="openEnvelopeBtn" aria-label="Open My Letter">
+                <div class="envelope-wrapper" id="openingEnvelope">
+                  <div class="env-back"></div>
+                  <div class="env-letter">
+                    <div class="env-letter-lines"><span></span><span></span><span></span></div>
+                    <span class="env-letter-heart" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="#87CEEB" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </span>
+                  </div>
+                  <div class="env-front"></div>
+                  <div class="env-flap"></div>
+                  <div class="env-seal" id="envelopeSeal">
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                      <path fill="#FFF9F2" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                  </div>
+                </div>
+              </button>
+
+              <button type="button" class="primary-btn" id="tapToOpenCta">
+                <span>Open My Letter</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 02 — CHAPTER 01: THE BEGINNING
+           ========================================================= -->
+      <section class="screen screen-chapter ch1-theme" data-screen="1" aria-label="Chapter 01: The Beginning">
+        <div class="screen-scroll">
+          <div class="chapter-header-band">
+            <span class="chapter-meta">Chapter 01</span>
+            <h2 class="chapter-title">The Beginning</h2>
+          </div>
+
+          <!-- Scene 1: Annai Xerox & Stationery Shop (Both Chibi Boy & Chibi Jao on Customer Side) -->
+          <figure class="scene-frame xerox-scene-frame" aria-label="Chibi boy and Jao as customers at Annai Xerox shop">
+            <svg class="scene-svg" viewBox="0 0 360 220" width="360" height="220" aria-hidden="true">
+              <defs>
+                <linearGradient id="shopDayLight" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FFF9F2"/>
+                  <stop offset="100%" stop-color="#FFE8D9"/>
+                </linearGradient>
+              </defs>
+              <rect width="360" height="220" rx="18" fill="url(#shopDayLight)"/>
+              <rect x="0" y="168" width="360" height="52" fill="#F2DFD3"/>
+              <polygon class="sunbeam-sway" points="20,0 130,0 210,220 75,220" fill="#FFF9F2" opacity="0.35"/>
+
+              <!-- Bilingual Shop Sign -->
+              <rect x="52" y="10" width="256" height="32" rx="6" fill="#84243D"/>
+              <rect x="56" y="13" width="248" height="26" rx="4" fill="#FFF9F2" stroke="#D88C9A" stroke-width="1"/>
+              <text x="180" y="25" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9.5" font-weight="700" fill="#84243D">ANNAI XEROX</text>
+              <text x="180" y="35" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="7.5" fill="#7A5A62">அன்னை ஜெராக்ஸ் · பிரிண்ட் · நோட்புக்ஸ்</text>
+
+              <!-- Stationery Shelves & Notebooks (Back Wall) -->
+              <rect x="18" y="52" width="94" height="68" rx="4" fill="#F9EAE1" stroke="#D8B8AC" stroke-width="1.2"/>
+              <line x1="18" y1="76" x2="112" y2="76" stroke="#D8B8AC" stroke-width="1.2"/>
+              <line x1="18" y1="98" x2="112" y2="98" stroke="#D8B8AC" stroke-width="1.2"/>
+              <rect x="24" y="58" width="9" height="18" rx="1" fill="#87CEEB"/>
+              <rect x="35" y="60" width="8" height="16" rx="1" fill="#F8BBD0"/>
+              <rect x="45" y="57" width="10" height="19" rx="1" fill="#FFD6C9"/>
+              <rect x="58" y="60" width="18" height="16" rx="2" fill="#FFF9F2" stroke="#D88C9A" stroke-width="0.9"/>
+
+              <!-- Photocopier Machine & Shopkeeper Behind Counter -->
+              <rect x="14" y="114" width="106" height="54" rx="4" fill="#E6C9BA" stroke="#B79280" stroke-width="1.4"/>
+              <rect x="22" y="82" width="44" height="32" rx="4" fill="#F5F3F0" stroke="#8C7A72" stroke-width="1.3"/>
+              <rect x="25" y="76" width="38" height="6" rx="2" fill="#D88C9A"/>
+              <rect x="28" y="90" width="16" height="5" rx="1.5" fill="#87CEEB"/>
+              <g transform="translate(74, 72)">
+                <path d="M8 26 Q18 22 28 26 L30 42 L6 42 Z" fill="#6F8C9B"/>
+                <circle cx="18" cy="14" r="9.5" fill="#C98E6B"/>
+                <path d="M8 14 Q9 4 19 4 Q28 4 28 14 Q23 9 14 10 Z" fill="#231D20"/>
+                <circle cx="14.5" cy="14" r="1.2" fill="#231D20"/>
+                <circle cx="21" cy="14" r="1.2" fill="#231D20"/>
+                <path d="M15 18 Q18 20 21 18" fill="none" stroke="#5E3A2C" stroke-width="1"/>
+              </g>
+
+              <!-- Subtle Speech Bubbles -->
+              <g class="speech-pop sp-boy">
+                <rect x="188" y="50" width="36" height="19" rx="9.5" fill="#FFF9F2" stroke="#D88C9A" stroke-width="1.2"/>
+                <circle cx="199" cy="59.5" r="1.8" fill="#84243D"/>
+                <circle cx="206" cy="59.5" r="1.8" fill="#84243D"/>
+                <circle cx="213" cy="59.5" r="1.8" fill="#84243D"/>
+              </g>
+              <g class="speech-pop sp-girl">
+                <rect x="232" y="56" width="32" height="17" rx="8.5" fill="#DDF3FF" stroke="#87CEEB" stroke-width="1.2"/>
+                <path d="M241 64.5 L255 64.5" stroke="#49353A" stroke-width="1.6" stroke-linecap="round"/>
+              </g>
+            </svg>
+            <!-- Anime Chibi Boy & Jao on Customer Side -->
+            <img src="assets/illustrations/chibi-boy-shy.jpg" alt="Shy chibi boy customer" class="scene-chibi scene-chibi-boy anim-breathe">
+            <img src="assets/illustrations/chibi-jao-girl.jpg" alt="Chibi Jao customer" class="scene-chibi scene-chibi-girl anim-breathe-delay">
+          </figure>
+
+          <!-- Mini-Scene 2: Boy Receiving Instagram Follow Notification -->
+          <div class="mini-scene-panel ig-scene-panel">
+            <div class="mini-scene-art" aria-hidden="true">
+              <img src="assets/illustrations/chibi-boy-letter.jpg" alt="" class="mini-chibi-avatar">
+            </div>
+            <div class="ig-notif-card">
+              <div class="ig-badge" aria-hidden="true">IG</div>
+              <div class="ig-copy">
+                <strong>Jao <span class="sky-heart" role="img" aria-label="sky blue heart"><svg viewBox="0 0 24 24" width="14" height="14"><path fill="#87CEEB" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span> started following you.</strong>
+                <span>Notification</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mini-Scene 3: Both Characters Texting & Calling from Separate Locations -->
+          <div class="mini-scene-panel dual-phone-panel" aria-hidden="true">
+            <div class="dual-mini-card dual-boy">
+              <img src="assets/illustrations/chibi-boy-shy.jpg" alt="" class="dual-chibi-thumb">
+              <div class="dual-bars"><span></span><span></span></div>
+            </div>
+            <span class="dual-wave">···</span>
+            <div class="dual-mini-card dual-girl">
+              <div class="dual-bars"><span></span><span></span></div>
+              <img src="assets/illustrations/chibi-jao-girl.jpg" alt="" class="dual-chibi-thumb">
+            </div>
+          </div>
+
+          <!-- Exact Story Copy -->
+          <div class="story-prose">
+            <p class="lead-line">Remember the xerox shop?</p>
+            <p>I was the one who started talking to you. I was actually a little shy, but somehow, I gathered the courage to talk to you.</p>
+            <p>The next day, you followed me on Instagram. You have no idea how happy I was when I saw that notification.</p>
+            <p>The day after that, we started texting, and we even got on a call that same day.</p>
+            <p>Everything happened so unexpectedly. It almost felt like a dream.</p>
+            <p>But technically, the xerox shop wasn't the first time I saw you. I'd actually seen you back when we were in 8th standard.</p>
+            <p class="closing-line">Never thought we'd end up talking like this someday.</p>
+          </div>
+
+          <!-- Illustrated Memory Timeline -->
+          <div class="illustrated-timeline" aria-label="Memory timeline">
+            <div class="tl-card" style="--delay: 0.1s">
+              <div class="tl-thumb" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="38" height="38"><rect width="40" height="40" rx="10" fill="#FCE4EC"/><path d="M8 28 L20 14 L32 28 Z" fill="#FFF9F2" stroke="#84243D" stroke-width="1.2"/><rect x="17" y="22" width="6" height="6" fill="#87CEEB"/></svg>
+              </div>
+              <div class="tl-info">
+                <strong>8th Standard</strong>
+                <span>I'd seen you before.</span>
+              </div>
+            </div>
+            <div class="tl-card" style="--delay: 0.24s">
+              <div class="tl-thumb" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="38" height="38"><rect width="40" height="40" rx="10" fill="#FFD6C9"/><rect x="9" y="13" width="22" height="15" rx="3" fill="#FFF9F2" stroke="#84243D" stroke-width="1.2"/><rect x="13" y="17" width="10" height="3" fill="#87CEEB"/></svg>
+              </div>
+              <div class="tl-info">
+                <strong>November 19, 2026</strong>
+                <span>Our first conversation.</span>
+              </div>
+            </div>
+            <div class="tl-card" style="--delay: 0.38s">
+              <div class="tl-thumb" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="38" height="38"><rect width="40" height="40" rx="10" fill="#DDF3FF"/><path d="M20 28 C20 28 11 22 11 16.5 C11 13.8 13.2 12 15.6 12 C17.4 12 19 13 20 14.5 C21 13 22.6 12 24.4 12 C26.8 12 29 13.8 29 16.5 C29 22 20 28 20 28 Z" fill="#87CEEB"/></svg>
+              </div>
+              <div class="tl-info">
+                <strong>November 20, 2026</strong>
+                <span>Instagram follow.</span>
+              </div>
+            </div>
+            <div class="tl-card" style="--delay: 0.52s">
+              <div class="tl-thumb" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="38" height="38"><rect width="40" height="40" rx="10" fill="#FCE4EC"/><rect x="14" y="8" width="12" height="24" rx="3" fill="#FFF9F2" stroke="#84243D" stroke-width="1.3"/><circle cx="20" cy="28" r="1.3" fill="#84243D"/></svg>
+              </div>
+              <div class="tl-info">
+                <strong>November 21, 2026</strong>
+                <span>First messages and first call.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 03 — CHAPTER 02: MY FIRST IMPRESSION
+           ========================================================= -->
+      <section class="screen screen-chapter ch2-theme" data-screen="2" aria-label="Chapter 02: My First Impression">
+        <div class="screen-scroll">
+          <div class="chapter-header-band">
+            <span class="chapter-meta">Chapter 02</span>
+            <h2 class="chapter-title">My First Impression</h2>
+          </div>
+
+          <!-- Return to Xerox Shop: Chibi Jao looking at phone, Chibi Boy wondering -->
+          <figure class="scene-frame xerox-scene-frame" aria-label="Chibi Jao looking at phone in xerox shop while boy wonders">
+            <svg class="scene-svg" viewBox="0 0 360 215" width="360" height="215" aria-hidden="true">
+              <rect width="360" height="215" rx="18" fill="#FFF9F2"/>
+              <rect x="0" y="164" width="360" height="51" fill="#F2DFD3"/>
+              <rect x="20" y="16" width="110" height="90" rx="6" fill="#F9EAE1" stroke="#E6C9BA" stroke-width="1.2"/>
+              <rect x="30" y="34" width="42" height="28" rx="4" fill="#FFF9F2" stroke="#D88C9A" stroke-width="1"/>
+              <text x="75" y="29" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8" font-weight="600" fill="#84243D">ANNAI XEROX</text>
+            </svg>
+            <img src="assets/illustrations/chibi-boy-shy.jpg" alt="Boy wondering" class="scene-chibi scene-chibi-boy-left anim-breathe">
+            <img src="assets/illustrations/chibi-jao-girl.jpg" alt="Jao looking at phone" class="scene-chibi scene-chibi-girl anim-breathe-delay">
+            <span class="mini-phone-badge" aria-hidden="true">📱</span>
+
+            <!-- Interactive Bouncing Thought Bubble Above Boy -->
+            <button type="button" class="thought-bubble-btn" id="thoughtBubbleBtn" aria-label="Tap thought bubble">
+              <span class="tb-trail" aria-hidden="true"><span></span><span></span></span>
+              <span class="tb-cloud">
+                <strong>She's probably already taken. 😂</strong>
+                <span class="tb-tap-hint">tap</span>
+              </span>
+            </button>
+            <p class="boy-reaction-note" id="boyReactionNote" hidden>He really thought he stood zero chance that day. 😅</p>
+          </figure>
+
+          <div class="story-prose">
+            <p>When I saw you at the xerox shop, you were busy texting someone.</p>
+            <p>And my first thought was...</p>
+            <p class="story-quote">“She's probably already taken.” 😂</p>
+            <p>I definitely didn't expect us to be talking this much just a few days later.</p>
+            <p class="closing-line">Funny how things turned out.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 04 — CHAPTER 03: LITTLE THINGS I NOTICE
+           ========================================================= -->
+      <section class="screen screen-chapter ch3-theme" data-screen="3" aria-label="Chapter 03: Little Things I Notice">
+        <div class="screen-scroll">
+          <div class="chapter-header-band">
+            <span class="chapter-meta">Chapter 03</span>
+            <h2 class="chapter-title">Little Things I Notice</h2>
+          </div>
+
+          <!-- Split-Screen Nighttime Bedroom Phone Call Illustration -->
+          <figure class="scene-frame night-split-frame" aria-label="Split-screen illustration of chibi boy and Jao talking on phone at night from separate rooms">
+            <div class="night-room-panel">
+              <div class="night-window" aria-hidden="true">🌙 ✦</div>
+              <div class="night-avatar-wrap anim-breathe">
+                <img src="assets/illustrations/chibi-boy-letter.jpg" alt="Chibi boy on night call" class="night-chibi-img">
+                <span class="night-phone-tag" aria-hidden="true">📞</span>
+              </div>
+            </div>
+
+            <div class="night-wave-bridge" aria-hidden="true">
+              <div class="waveform-bars">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <div class="night-room-panel night-room-girl" id="ch3GirlLaugh">
+              <div class="night-window" aria-hidden="true">✦ ✨</div>
+              <div class="night-avatar-wrap anim-breathe-delay girl-laugh-head">
+                <img src="assets/illustrations/chibi-jao-laughing.jpg" alt="Chibi Jao laughing on call" class="night-chibi-img">
+                <span class="night-phone-tag" aria-hidden="true">📞</span>
+              </div>
+            </div>
+          </figure>
+
+          <div class="story-prose">
+            <p>I really like talking to you.</p>
+            <p>I'm usually not someone who spends a lot of time calling or texting people.</p>
+            <p>But with you, I somehow end up talking for hours without even noticing the time.</p>
+            <p>And I actually enjoy it.</p>
+            <p>And of course, how can I forget your legendary “Surya siripu”? 😂</p>
+            <p>I know I always tease you about it, but it's actually one of my favourite things.</p>
+          </div>
+
+          <!-- Interactive Surya Siripu Sticker -->
+          <div class="sticker-zone">
+            <button type="button" class="surya-sticker" id="suryaStickerBtn" aria-expanded="false">
+              <span class="sticker-text">Surya siripu 😂</span>
+              <span class="sticker-hint">tap me</span>
+            </button>
+            <div class="surya-laugh-visual" id="suryaLaughVisual" hidden aria-hidden="true">
+              <div class="surya-laugh-sticker-card">
+                <span class="laugh-doodle-left">hahaha!</span>
+                <img src="assets/illustrations/chibi-jao-laughing.jpg" alt="Jao laughing" class="surya-laugh-img">
+                <span class="laugh-doodle-right">😂 ✦</span>
+              </div>
+            </div>
+            <p class="sticker-reply" id="suryaReply" hidden>
+              Yeah, I'm still going to tease you about it. 😂
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 05 — CHAPTER 04: WHAT I LIKE ABOUT YOU
+           ========================================================= -->
+      <section class="screen screen-chapter ch4-theme" data-screen="4" aria-label="Chapter 04: What I Like About You">
+        <div class="screen-scroll">
+          <div class="chapter-header-band">
+            <span class="chapter-meta">Chapter 04</span>
+            <h2 class="chapter-title">What I Like About You</h2>
+          </div>
+
+          <!-- Illustrated Memory Collage: Chibi Jao talking, Chibi Jao laughing, Chibi Boy thoughtfully confused -->
+          <div class="collage-grid" aria-label="Illustrated collage of our conversations">
+            <div class="collage-tile">
+              <div class="collage-img-box collage-pink">
+                <img src="assets/illustrations/chibi-jao-girl.jpg" alt="Jao talking" class="collage-chibi-img">
+              </div>
+              <span class="collage-cap">the way you talk</span>
+            </div>
+
+            <div class="collage-tile">
+              <div class="collage-img-box collage-blue">
+                <img src="assets/illustrations/chibi-jao-laughing.jpg" alt="Jao laughing" class="collage-chibi-img">
+              </div>
+              <span class="collage-cap">the way you laugh</span>
+            </div>
+
+            <div class="collage-tile collage-wide">
+              <div class="collage-wide-row">
+                <img src="assets/illustrations/chibi-boy-shy.jpg" alt="Boy trying to explain" class="collage-chibi-wide">
+                <div class="collage-wide-text">
+                  <span class="collage-qmarks q-float">? ?</span>
+                  <span>trying to explain...</span>
+                </div>
+                <span class="sky-heart" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18"><path fill="#87CEEB" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="story-prose">
+            <p>You asked me what exactly I like about you.</p>
+            <p>I don't really know how to give you a specific answer.</p>
+            <p>Maybe it's the way you talk, the way you laugh, or just the way you are around me.</p>
+            <p>I don't know how to explain it properly.</p>
+            <p>But I do know one thing.</p>
+            <div class="final-like-highlight">
+              <p>I like you. I just don't have a specific reason for it.</p>
+              <svg class="gentle-underline" viewBox="0 0 280 14" fill="none" aria-hidden="true">
+                <path class="gentle-underline-path" d="M4 9C80 4 190 4 276 9" stroke="#87CEEB" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 06 — CHAPTER 05: THESE [DAY_COUNT] DAYS
+           ========================================================= -->
+      <section class="screen screen-chapter ch5-theme" data-screen="5" aria-label="Chapter 05: Dynamic Days Since November 19">
+        <div class="screen-scroll">
+          <div class="chapter-header-band">
+            <span class="chapter-meta">Chapter 05</span>
+            <h2 class="chapter-title" id="ch5Heading">These <span class="js-day-count">20</span> Days</h2>
+          </div>
+
+          <!-- Memory Collage: Calendar from Nov 19 + Boy checking phone + Incoming Call -->
+          <div class="days-collage">
+            <div class="cal-card">
+              <div class="cal-top">
+                <span class="cal-since">Since Nov 19, 2026</span>
+                <span class="cal-badge">Day <strong id="calDayNumber">1</strong></span>
+              </div>
+              <div class="cal-wknd-row">
+                <span>Thu 19</span>
+                <span class="wknd-pill">Fri</span>
+                <span class="wknd-pill">Sat</span>
+                <span class="wknd-pill">Sun</span>
+                <span class="today-pill">Today</span>
+              </div>
+            </div>
+
+            <div class="call-reaction-row">
+              <div class="incoming-pill" id="incomingCallCard">
+                <span class="call-icon-dot" aria-hidden="true">📞</span>
+                <div class="incoming-copy">
+                  <strong>Incoming call</strong>
+                  <span>felt at ease again</span>
+                </div>
+                <span class="call-complete-heart" id="callCompleteHeart" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18"><path fill="#87CEEB" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="story-prose">
+            <p>It's been <span class="js-day-count">20</span> days, gurl.</p>
+            <p>But you've already made me feel so many things.</p>
+            <p>Being happy, missing someone, and actually looking forward to talking to someone.</p>
+            <p>Especially that <span class="sky-pill">Friday, Saturday, and Sunday</span>...</p>
+            <p>Those three days were something else. I missed talking to you more than I expected.</p>
+            <p>And when you finally called, I genuinely felt at ease again.</p>
+            <p class="closing-line">I didn't expect these days to mean this much to me.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 07 — CHAPTER 06: THINGS I NEVER TOLD YOU
+           ========================================================= -->
+      <section class="screen screen-chapter ch6-theme" data-screen="6" aria-label="Chapter 06: Things I Never Told You">
+        <div class="screen-scroll">
+          <div class="chapter-header-band">
+            <span class="chapter-meta">Chapter 06</span>
+            <h2 class="chapter-title">Things I Never Told You</h2>
+          </div>
+
+          <!-- Cozy Scene: Nervous Chibi Boy Sitting with Unopened Letter -->
+          <div class="secret-scene-wrap">
+            <div class="secret-boy-card" id="secretBoySvg">
+              <img src="assets/illustrations/chibi-boy-shy.jpg" alt="Nervous chibi boy" class="secret-chibi-img anim-breathe">
+            </div>
+          </div>
+
+          <!-- Sealed Envelope State -->
+          <div class="secret-sealed" id="secretSealed">
+            <div class="mini-envelope" id="secretMiniEnvelope" aria-hidden="true">
+              <div class="mini-env-body"></div>
+              <div class="mini-env-flap"></div>
+              <div class="mini-env-seal">
+                <svg viewBox="0 0 24 24" width="16" height="16">
+                  <path fill="#87CEEB" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </div>
+            </div>
+
+            <p class="secret-prompt">There's something I haven't told you yet...</p>
+
+            <button type="button" class="primary-btn" id="revealSecretBtn">
+              Tap to Reveal
+            </button>
+          </div>
+
+          <!-- Revealed Hidden Message -->
+          <div class="secret-revealed" id="secretRevealed" hidden>
+            <div class="story-prose">
+              <p>Sometimes, when you talk about other guys, I do get a little possessive.</p>
+              <p>I just don't usually tell you.</p>
+              <p>I know that's my feeling to deal with, but since you asked me what I really think and feel, I thought I'd tell you this too.</p>
+              <p class="closing-line">So, yeah. Now you know. 😂</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 08 — CHAPTER 07: GETTING TO KNOW YOU
+           ========================================================= -->
+      <section class="screen screen-chapter ch7-theme" data-screen="7" aria-label="Chapter 07: Getting to Know You">
+        <div class="screen-scroll">
+          <div class="chapter-header-band">
+            <span class="chapter-meta">Chapter 07</span>
+            <h2 class="chapter-title">Getting to Know You</h2>
+          </div>
+
+          <!-- Two Chibi Characters Communicating from Separate Environments + Open Notebook -->
+          <figure class="scene-frame getting-know-frame" aria-label="Chibi boy and Jao communicating from separate environments with notebooks">
+            <div class="gk-env gk-boy">
+              <img src="assets/illustrations/chibi-boy-letter.jpg" alt="Chibi boy" class="gk-chibi-img anim-breathe">
+            </div>
+            <div class="gk-center" aria-hidden="true">
+              <div class="gk-chat-pill">•••</div>
+              <svg viewBox="0 0 64 46" width="54" height="40">
+                <path d="M4 8 C16 5 24 7 32 11 C40 7 48 5 60 8 V38 C48 35 40 37 32 41 C24 37 16 35 4 38 Z" fill="#FFF9F2" stroke="#84243D" stroke-width="1.4"/>
+                <line x1="32" y1="11" x2="32" y2="41" stroke="#D88C9A" stroke-width="1.2"/>
+                <line x1="10" y1="18" x2="26" y2="19" stroke="#F8BBD0" stroke-width="1.8" stroke-linecap="round"/>
+                <line x1="38" y1="19" x2="54" y2="18" stroke="#87CEEB" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="gk-env gk-girl">
+              <img src="assets/illustrations/chibi-jao-girl.jpg" alt="Chibi Jao" class="gk-chibi-img anim-breathe-delay">
+            </div>
+          </figure>
+
+          <div class="story-prose">
+            <p>There's still a lot I don't know about you.</p>
+            <p>I'll get to know you more, little by little.</p>
+            <p>And you can keep getting to know me too.</p>
+            <p class="closing-line">No rush. We've got plenty to talk about. 😂</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 09 — THE FINAL PAGE
+           ========================================================= -->
+      <section class="screen final-screen" data-screen="8" aria-label="The Final Page">
+        <div class="sunset-sky" aria-hidden="true">
+          <div class="cloud cloud-1"></div>
+          <div class="cloud cloud-2"></div>
+          <div class="evening-stars">
+            <span>✦</span><span>✧</span><span>✦</span><span>✧</span>
+          </div>
+        </div>
+
+        <div class="screen-scroll final-scroll">
+          <!-- Separate Illustrated Vignettes: Chibi Boy & Chibi Jao Smiling -->
+          <div class="final-vignettes" aria-hidden="true">
+            <div class="vignette-circle">
+              <img src="assets/illustrations/chibi-boy-letter.jpg" alt="" class="vignette-chibi-img">
+            </div>
+            <span class="vignette-heart" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20"><path fill="#87CEEB" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </span>
+            <div class="vignette-circle">
+              <img src="assets/illustrations/chibi-jao-girl.jpg" alt="" class="vignette-chibi-img">
+            </div>
+          </div>
+
+          <div class="final-prose-panel">
+            <h2 class="final-name">
+              <span>Jao</span>
+              <span class="sky-heart sky-heart-pulse" role="img" aria-label="sky blue heart">
+                <svg viewBox="0 0 24 24" width="26" height="26"><path fill="#87CEEB" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              </span>
+            </h2>
+
+            <div class="final-lines">
+              <p class="stagger-line" style="--line-delay: 0.1s">You asked me what I think about you, and somehow I ended up making an entire website. 😂</p>
+              <p class="stagger-line" style="--line-delay: 0.28s">But if I had to put everything into one simple sentence...</p>
+              <p class="stagger-line final-emphasis" style="--line-delay: 0.48s">
+                <strong>I didn't expect to meet someone who would make ordinary conversations something I'd actually look forward to.</strong>
+              </p>
+              <p class="stagger-line final-glad" style="--line-delay: 0.68s">
+                <strong>I'm really, really glad I met you, and even happier that we started talking.
+                  <span class="sky-heart sky-heart-pulse" role="img" aria-label="sky blue heart">
+                    <svg viewBox="0 0 24 24" width="18" height="18"><path fill="#87CEEB" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                  </span>
+                </strong>
+              </p>
+            </div>
+
+            <div class="final-closing-wrap">
+              <p class="final-handwritten">That's all for now.</p>
+              <svg class="final-underline" viewBox="0 0 180 14" fill="none" aria-hidden="true">
+                <path class="final-underline-path" d="M6 9C52 4 118 4 174 9" stroke="#84243D" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <button type="button" class="primary-btn read-again-btn" id="readAgainBtn">
+              Read Again ↻
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar (Hidden on Screen 01 until letter is opened) -->
+    <footer class="bottom-nav" id="bottomNav">
+      <button type="button" class="nav-btn prev-btn" id="prevBtn" aria-label="Previous page">
+        <span aria-hidden="true">←</span>
+        <span>Prev</span>
+      </button>
+
+      <div class="progress-dots" id="progressDots" role="tablist" aria-label="Page progress"></div>
+
+      <button type="button" class="nav-btn next-btn" id="nextBtn" aria-label="Next page">
+        <span>Next</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

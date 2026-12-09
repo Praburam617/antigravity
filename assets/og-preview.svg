@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF4F5"/>
+      <stop offset="55%" stop-color="#FCE4EC"/>
+      <stop offset="100%" stop-color="#E0F4FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="340" y="135" width="520" height="360" rx="28" fill="#FFFCF7" stroke="#F8BBD0" stroke-width="3"/>
+  <path d="M340 165 L600 345 L860 165" fill="none" stroke="#F8BBD0" stroke-width="3"/>
+  <path d="M600 375 C600 375 568 354 568 331 C568 320 576 312 586 312 C593 312 598 316 600 321 C602 316 607 312 614 312 C624 312 632 320 632 331 C632 354 600 375 600 375Z" fill="#87CEEB"/>
+  <text x="600" y="445" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#A62650">You, Through My Eyes</text>
+  <text x="600" y="482" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#80616C">A little something, just for you.</text>
+</svg>
